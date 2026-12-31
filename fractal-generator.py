@@ -22,8 +22,8 @@ def generate_mandelbrot(width, height, x_min, x_max, y_min, y_max, max_iter):
 
     return pixels
 
-def plot_mandelbrot(pixels, cmap='inferno'):
-    plt.imshow(pixels.T, cmap=cmap, extent=(-2.0, 1.0, -1.5, 1.5))
+def plot_mandelbrot(pixels, cmap='inferno', extent=(-2.0, 1.0, -1.5, 1.5)):
+    plt.imshow(pixels.T, cmap=cmap, extent=extent, origin='lower')
     plt.colorbar()
     plt.title("Mandelbrot Fractal")
     plt.show()
@@ -36,4 +36,4 @@ if __name__ == "__main__":
     max_iter = 1000
 
     mandelbrot_pixels = generate_mandelbrot(width, height, x_min, x_max, y_min, y_max, max_iter)
-    plot_mandelbrot(mandelbrot_pixels)
+    plot_mandelbrot(mandelbrot_pixels, extent=(x_min, x_max, y_min, y_max))
